@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Retail Stock Manager</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+    <div id="app-container">
+        <header class="app-header">
+            <div class="header-left">
+                <h1 class="app-title">Retail Stock Manager</h1>
+                <div id="alert-badge-container" class="alert-badge-container"></div>
+            </div>
+            <div id="user-profile-container"></div>
+        </header>
+
+        <div id="demo-notice" class="demo-notice">
+            <div class="demo-notice-header">
+                <div class="demo-notice-title">
+                    <div class="pulse"></div>
+                    <span>Demo Mode</span>
+                </div>
+                <button id="close-demo-notice-btn" class="btn btn-ghost btn-sm">×</button>
+            </div>
+            <p>Switch between Owner/Staff roles to see different access levels.</p>
+        </div>
+
+        <nav class="app-nav">
+            <div class="nav-buttons">
+                <button id="nav-dashboard" class="btn active"><i data-lucide="bar-chart"></i>Dashboard</button>
+                <button id="nav-inventory" class="btn btn-outline"><i data-lucide="package"></i>Inventory</button>
+                <button id="nav-sales" class="btn btn-outline"><i data-lucide="shopping-cart"></i>Sales</button>
+                <button id="nav-analytics" class="btn btn-outline"><i data-lucide="trending-up"></i>Analytics</button>
+                <button id="nav-export" class="btn btn-outline"><i data-lucide="download"></i>Export</button>
+            </div>
+            <div id="add-stock-btn-container"></div>
+        </nav>
+
+        <main id="main-content">
+            <div id="dashboard-view" class="view"></div>
+
+            <div id="inventory-view" class="view hidden">
+                <div class="inventory-controls">
+                    <div class="search-bar">
+                        <i data-lucide="search" class="search-icon"></i>
+                        <input type="text" id="search-input" placeholder="Search items, categories, or suppliers..." class="input">
+                    </div>
+                    <div class="filter-sort-controls">
+                        <select id="filter-select" class="select"><i data-lucide="filter"></i></select>
+                        <select id="sort-select" class="select"><i data-lucide="sort-asc"></i></select>
+                    </div>
+                </div>
+                <div id="inventory-summary" class="inventory-summary"></div>
+                <div id="stock-list-container" class="stock-list-grid"></div>
+            </div>
+
+            <div id="sales-view" class="view hidden"></div>
+
+            <div id="analytics-view" class="view hidden"></div>
+
+            <div id="export-view" class="view hidden"></div>
+
+            <div id="form-view" class="view hidden"></div>
+        </main>
+    </div>
+
+    <div id="toast-container"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
